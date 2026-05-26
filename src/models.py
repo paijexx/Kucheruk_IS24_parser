@@ -1,24 +1,15 @@
 from sqlalchemy import Column, Integer, String, Text
-from sqlalchemy.ext.declarative import declarative_base
-from dataclasses import dataclass
+from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()
 
-@dataclass
-class CourtDecision:
-    decision_id: str = "Не указан"
-    date: str = "Не указана"
-    case_number: str = "Не указан"
-    location: str = "Не указано"
-    judge: str = "Не указан"
-    text: str = ""
-
-class DecisionModel(Base):
-    __tablename__ = 'decisions'
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    decision_number = Column(String)
-    decision_date = Column(String)
-    case_number = Column(String)
-    location = Column(String)
-    judge = Column(String)
-    full_text = Column(Text)
+class CourtDecision(Base):
+    __tablename__ = 'court_decisions'
+    
+    id = Column(Integer, primary_key=True)
+    decision_id = Column(String(50))
+    date = Column(String(50))
+    case_number = Column(String(200))
+    location = Column(String(100))
+    judge = Column(String(100))
+    text = Column(Text)

@@ -1,23 +1,22 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from src.models import Base, DecisionModel
+from src.models import Base
 
 class Database:
-    def __init__(self, db_url="sqlite:///decisions.db"):
+    def __init__(self, db_url='sqlite:///decisions.db'):
         self.engine = create_engine(db_url)
+        
         Base.metadata.create_all(self.engine)
         self.Session = sessionmaker(bind=self.engine)
 
-    def save(self, data):
+    def save_decision(self, decision):
         session = self.Session()
-        new_entry = DecisionModel(
-            decision_number=data.decision_id,
-            decision_date=data.date,
-            case_number=data.case_number,
-            location=data.location,
-            judge=data.judge,
-            full_text=data.text
-        )
-        session.add(new_entry)
-        session.commit()
-        session.close()
+        try:
+            # Принудительно связываем объект с сессией
+            session.add(decision)
+            session.commit()
+        except Exception as e:
+            session.rollback()
+            print(f"Ошибка при сохранении: {e}")
+        finally:
+            session.close()

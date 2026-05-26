@@ -1,0 +1,4 @@
+decisions.db
+__pycache__/
+.env
+parsed_decisions/
